@@ -1,0 +1,68 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: devpilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?configure POSTGRES_PASSWORD}
+      POSTGRES_DB: devpilot
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U devpilot -d devpilot']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, 'yes']
+    volumes: [redis:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    init: true
+    ports: ['127.0.0.1:${DEV_PORT:-8080}:8080']
+    environment:
+      PGHOST: db
+      PGUSER: devpilot
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: devpilot
+      REDIS_HOST: redis
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?configure ADMIN_TOKEN}
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8080/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+  worker:
+    build: .
+    init: true
+    command: [npm, run, worker]
+    environment:
+      PGHOST: db
+      PGUSER: devpilot
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: devpilot
+      REDIS_HOST: redis
+      CODEX_API_KEY: ${CODEX_API_KEY:-}
+      CODEX_ENABLED: ${CODEX_ENABLED:-false}
+    volumes: ['./workspace:/workspace:ro']
+    stop_grace_period: 30s
+    depends_on:
+      api: {condition: service_healthy}
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+volumes:
+  db:
+  redis:

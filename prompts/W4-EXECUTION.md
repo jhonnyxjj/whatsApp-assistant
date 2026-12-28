@@ -1,0 +1,5 @@
+# Worker 4 — executor (T41,T42)
+Leia AGENTS.md/contratos/segurança. Paths W4 apenas. 
+T41: ExecutorPort fake determinístico e adapter SDK live. Verifique API exata instalada (apiKey, close, abort); sandbox read-only, network tools false, timeout AbortSignal, realpath restringido ao snapshot allowlisted. Não transmitir PG/Redis/GitHub/Vercel/ADMIN_TOKEN ao subprocesso, só chave Codex dedicada e env mínima necessária. Se sandbox não funcionar no Docker, bloquear live; nunca danger-full-access/privileged. 
+T42: worker BullMQ concurrency 1, payload só id, CAS queued→running com approved_at; persistir resultado e usage, redigir erro, timeout failed, não reexecutar custo incerto, reconciliar jobs inativos com evidência. Graceful close e logs. Testar job inválido, sem aprovação, duplicado, fake sucesso, falha/timeouts, traversal e env. 
+A05,A09,A10,A11,A12,A16. Não editar infra/DB/API/adapters. Teste real só autorização e snapshot sanitizado, hash antes/depois. Entregue SHA, testes, resultados e limitations.

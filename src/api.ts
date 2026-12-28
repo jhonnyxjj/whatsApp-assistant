@@ -1,0 +1,17 @@
+import Fastify from 'fastify';
+import OpenAI from 'openai';
+import {Queue} from 'bullmq';
+import {randomUUID} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {z} from 'zod';
+import {db,init,connection} from './db.js';
+const app=Fastify({logger:{redact:["req.headers.authorization","req.headers.apikey"]},bodyLimit:65536});
+const queue=new Queue('codex',{connection});
+await init();
+app.addHook('onRequest',async(req,reply)=>{if(req.url==='/health')return;if(!process.env.ADMIN_TOKEN || req.headers.authorization!==`Bearer ${process.env.ADMIN_TOKEN}`)return reply.code(401).send({error:'unauthorized'});});
+app.get('/health',async(_req,reply)=>{try{await db.query('SELECT 1');await queue.getJobCounts("waiting");return {ok:true};}catch{return reply.code(503).send({ok:false});}});
+app.post('/chat',async(req,reply)=>{const parsed=z.object({session:z.string().min(1).max(100),message:z.string().min(1).max(12000)}).safeParse(req.body);if(!parsed.success)return reply.code(400).send(parsed.error.flatten());const {session,message}=parsed.data;if(!process.env.OPENAI_API_KEY||!process.env.OPENAI_MODEL)return reply.code(503).send({error:'configure OPENAI_API_KEY and OPENAI_MODEL'});const history=await db.query('SELECT role,content FROM messages WHERE session=$1 ORDER BY id DESC LIMIT 12',[session]);const skill=await readFile('/app/skills/planning.md','utf8');const client=new OpenAI();const response=await client.responses.create({model:process.env.OPENAI_MODEL,instructions:skill,input:[...history.rows.reverse().map(r=>({role:r.role,content:r.content})),{role:'user',content:message}],max_output_tokens:1200});await db.query("INSERT INTO messages(session,role,content) VALUES($1,'user',$2),($1,'assistant',$3)",[session,message,response.output_text]);return {answer:response.output_text,usage:response.usage};});
+app.post('/tasks',async(req,reply)=>{const p=z.object({prompt:z.string().min(1).max(12000)}).safeParse(req.body);if(!p.success)return reply.code(400).send(p.error.flatten());const id=randomUUID();await db.query("INSERT INTO tasks(id,prompt,status) VALUES($1,$2,'pending')",[id,p.data.prompt]);return {id,status:'pending'};});
+app.post('/tasks/:id/approve',async(req,reply)=>{const p=z.string().uuid().safeParse((req.params as any).id);if(!p.success)return reply.code(400).send({error:'invalid id'});const r=await db.query("UPDATE tasks SET status='queued' WHERE id=$1 AND status='pending' RETURNING id",[p.data]);if(!r.rowCount)return reply.code(409).send({error:'not pending'});try{await queue.add('diagnose',{id:p.data},{jobId:p.data});}catch(e){await db.query("UPDATE tasks SET status='pending' WHERE id=$1 AND status='queued'",[p.data]);throw e;}return {id:p.data,status:'queued'};});
+app.get('/tasks/:id',async(req,reply)=>{const p=z.string().uuid().safeParse((req.params as any).id);if(!p.success)return reply.code(400).send({error:'invalid id'});const r=await db.query('SELECT * FROM tasks WHERE id=$1',[p.data]);return r.rows[0]||reply.code(404).send({error:'not found'});});
+await app.listen({host:'0.0.0.0',port:8080});
