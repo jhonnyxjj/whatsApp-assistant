@@ -1,0 +1,3 @@
+# Codex autônomo
+Leia generic.md. Abra o Codex na raiz do projeto e cole a saída de `forge prompt --adapter codex`. O coordenador pode usar ferramentas nativas de delegação se estiverem disponíveis e autorizadas; caso contrário, opere sessões Codex separadas em worktrees já preparadas. Sem ferramenta de delegação, não finja paralelismo ou independência de gates: peça sessões separadas ao operador.
+Reserve e registre branches forge/<id> antes de despachar. Todas as mutações do estado passam pelo CLI no checkout central. Nunca use bypass de sandbox/aprovação. Não há chave API exigida pelo Forge. Instale e autentique Codex separadamente.
