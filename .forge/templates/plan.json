@@ -1,0 +1,1 @@
+{"version":1,"id":"example","tasks":[{"id":"T01","title":"Implement authorized change","owner":"dev","dependsOn":[],"minutes":30,"acceptance":["Prove requested behavior using a reproducible test","Verify no regression in affected paths"]}]}

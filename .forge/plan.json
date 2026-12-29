@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "T00",
+      "owner": "S",
+      "dependsOn": [],
+      "minutes": 45,
+      "title": "Freeze baseline e contratos",
+      "acceptance": [
+        "G0: baseline, Git e contratos conferidos; registrar build realizado ou bloqueio explícito",
+        "Plano e paths aprovados pelo operador; não habilitar live"
+      ]
+    },
+    {
+      "id": "T11",
+      "owner": "W1",
+      "dependsOn": [
+        "T00"
+      ],
+      "minutes": 90,
+      "title": "Infra, build e teste",
+      "acceptance": [
+        "A01: Compose, lockfile, build, health e runner; evidenciar testes aplicáveis ou bloquear"
+      ]
+    },
+    {
+      "id": "T12",
+      "owner": "W1",
+      "dependsOn": [
+        "T00"
+      ],
+      "minutes": 60,
+      "title": "Migration/config/DB",
+      "acceptance": [
+        "A03: esquema preserva memória e dados; migration serializada; sem DROP",
+        "Config, DB e contratos compatíveis"
+      ]
+    },
+    {
+      "id": "T21",
+      "owner": "W2",
+      "dependsOn": [
+        "T00"
+      ],
+      "minutes": 90,
+      "title": "Política, chat, histórico e skills",
+      "acceptance": [
+        "A02/A03: autenticação local e histórico",
+        "A07/A12: entrada não confiável, contexto e limites"
+      ]
+    },
+    {
+      "id": "T22",
+      "owner": "W2",
+      "dependsOn": [
+        "T12",
+        "T21"
+      ],
+      "minutes": 90,
+      "title": "Tasks, outbox, dispatcher e rotas",
+      "acceptance": [
+        "A04/A05: aprovação explícita, atomicidade e idempotência",
+        "A08/A10: dono/sessão, recuperação e sem rerun incerto"
+      ]
+    },
+    {
+      "id": "T31",
+      "owner": "W3",
+      "dependsOn": [
+        "T00"
+      ],
+      "minutes": 90,
+      "title": "GitHub/Vercel RO e fakes",
+      "acceptance": [
+        "A07: endpoints fixos, allowlist, dados sanitizados",
+        "Ports mock e fixtures de sucesso/falha; não afirmar live"
+      ]
+    },
+    {
+      "id": "T32",
+      "owner": "W3",
+      "dependsOn": [
+        "T21",
+        "T22"
+      ],
+      "minutes": 120,
+      "title": "WhatsApp dedup, commands e status",
+      "acceptance": [
+        "A06: webhook fake rejeita grupo/ator inválido/fromMe e dedup",
+        "A11: status para sessão correta; live fora desta tarefa"
+      ]
+    },
+    {
+      "id": "T41",
+      "owner": "W4",
+      "dependsOn": [
+        "T00"
+      ],
+      "minutes": 90,
+      "title": "Executor fake e Codex RO/timeout",
+      "acceptance": [
+        "A09: política de snapshot, traversal, timeout, env mínima; fake não prova sandbox real",
+        "Executor fake conforme contrato; Codex live permanece desabilitado"
+      ]
+    },
+    {
+      "id": "T42",
+      "owner": "W4",
+      "dependsOn": [
+        "T12",
+        "T41"
+      ],
+      "minutes": 90,
+      "title": "Fila CAS, recovery e testes",
+      "acceptance": [
+        "A05/A10: concorrência, crash/replay e nenhuma execução duplicada",
+        "A09/A12: teste local de limites e evidência sanitizada"
+      ]
+    },
+    {
+      "id": "T50",
+      "owner": "S",
+      "dependsOn": [
+        "T11",
+        "T22",
+        "T31",
+        "T32",
+        "T42"
+      ],
+      "minutes": 90,
+      "title": "Integração e smoke A01–A12",
+      "acceptance": [
+        "G2: integração local ordenada W1→W2→W4→W3 e contratos preservados",
+        "G3: A01–A12 com evidência individual PASS/FAIL/BLOCKED; não aprovar critérios obrigatórios não medidos"
+      ]
+    },
+    {
+      "id": "T60",
+      "owner": "S",
+      "dependsOn": [
+        "T50"
+      ],
+      "minutes": 90,
+      "title": "Aceite live autorizado",
+      "acceptance": [
+        "G4: consentimento, orçamento, número secundário e isolamento real validados",
+        "A13–A16: WhatsApp, GitHub, Vercel, OpenAI/Codex reais; se indisponível BLOCKED, não simular live"
+      ]
+    }
+  ],
+  "id": "devpilot-sprint"
+}

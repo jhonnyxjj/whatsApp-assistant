@@ -1,0 +1,2 @@
+# Codex
+Abra o repo no Codex e forneça AGENTS.md como instruções do projeto. Leia .forge/core/workflow.md e atribua as responsabilidades. Se a sessão permitir subagentes, coordenador delega sob demanda usando ferramentas nativas, respeitando limite; se não, abra sessões separadas em worktrees e use brief/handoff do mesmo estado. Não suponha ferramenta, modelo ou permissão; não instale plugins automaticamente. A CLI não aciona Codex ou consome API.
