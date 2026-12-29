@@ -1,2 +1,3 @@
-# Codex
-Abra o repo no Codex e forneça AGENTS.md como instruções do projeto. Leia .forge/core/workflow.md e atribua as responsabilidades. Se a sessão permitir subagentes, coordenador delega sob demanda usando ferramentas nativas, respeitando limite; se não, abra sessões separadas em worktrees e use brief/handoff do mesmo estado. Não suponha ferramenta, modelo ou permissão; não instale plugins automaticamente. A CLI não aciona Codex ou consome API.
+# Codex autônomo
+Leia generic.md. Abra o Codex na raiz do projeto e cole a saída de `forge prompt --adapter codex`. O coordenador pode usar ferramentas nativas de delegação se estiverem disponíveis e autorizadas; caso contrário, opere sessões Codex separadas em worktrees já preparadas. Sem ferramenta de delegação, não finja paralelismo ou independência de gates: peça sessões separadas ao operador.
+Reserve e registre branches forge/<id> antes de despachar. Todas as mutações do estado passam pelo CLI no checkout central. Nunca use bypass de sandbox/aprovação. Não há chave API exigida pelo Forge. Instale e autentique Codex separadamente.

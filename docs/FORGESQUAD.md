@@ -35,3 +35,18 @@ git status --short
 Se houver SHA drift, interrompa gates e reconcilie; não reexecute job pago automaticamente. Confira estado Git efetivo, evidências e tarefas locais não commitadas. A CLI não executa agentes: Codex coordenador deve delegar ou você abre as sessões.
 ## Compatibilidade
 docs/TASKS.md e tasks.json originais preservados; .forge/plan.json mantém IDs, donos, dependências e critérios acrescentados. Ownership .forge/project.json representa mesmos domínios, com caminhos específicos para Compose e smoke; mudança de paths exige autorização e nova configuração. Prompts antigos são referência, não bootstrap. As regras do produto prevalecem sobre convenções genéricas.
+
+## ForgeSquad v0.2: escolher a sessão e continuar
+O kit já está instalado neste repositório: não rode o init de instalação e não copie o plano exemplo.
+Após atualizar/revisar a branch, na raiz do checkout:
+```sh
+node .forge/forge.mjs doctor
+node .forge/forge.mjs validate
+node scripts/validate-plan.mjs
+node .forge/launch.mjs codex
+# ou
+node .forge/launch.mjs octo
+# ou
+node .forge/launch.mjs orca
+```
+Cole a saída do launcher na sessão líder escolhida; depois indique "Continue as tarefas pendentes, respeitando o ForgeSquad". O supervisor deve reconciliar tarefas e evidências anteriores, mostrar escopo/orçamento e obter autorização explícita antes de execução. O launcher apenas imprime instruções. Se houver estado local, use resume; não reinicialize. Codex, Octo e Orca requerem capacidade de execução autorizada, com fallback manual. Leia os respectivos adaptadores; Octo MCP e Orca CLI não foram executados ao vivo nesta migração. Preserve os 11 IDs originais, owners, dependências, critérios, A01–A16 e CODEX_ENABLED=false até aceite live.

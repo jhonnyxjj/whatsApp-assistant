@@ -21,3 +21,6 @@ O workflow de engenharia agora usa ForgeSquad vendorizado em .forge/. Siga [docs
 Rotas: /health, /chat com {session,message}, /tasks com {prompt}, /tasks/:id/approve sem body, /tasks/:id. Documentação original em docs/STARTER-README.md. Não habilite executor live legado: ainda não tem política de dono/sessão, outbox, timeout e env mínima. Worker W4 corrige. Não coloque snapshots sensíveis.
 ## Validação
 Leia docs/REVIEW.md para mudanças e limites efetivamente verificadas. Docker não foi executado no ambiente de preparação. O ZIP não inclui .env, node_modules, tokens nem código do Barber Manager.
+
+## ForgeSquad v0.2
+O kit já está instalado. Consulte docs/FORGESQUAD.md; use `node .forge/launch.mjs codex` ou `node .forge/launch.mjs octo` (também orca/generic) para a mensagem inicial. Não instale novamente nem execute agentes antes da aprovação do operador.

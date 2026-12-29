@@ -1,0 +1,5 @@
+# Orca (stablyai/orca)
+Leia generic.md. Abra Orca e selecione o repositório, com Codex instalado/autenticado. Inicie a sessão líder e envie a saída de `forge prompt --adapter orca`.
+CLI: confirme `orca status --json` (Linux pode usar orca-ide). Consulte `orca skills get orca-cli` e, para orquestração estruturada, `orca skills get orchestration --full` antes de mutações. O recurso estruturado é experimental e varia por versão; não use comandos legados run/coordinator-start nem assuma disponibilidade. 
+Prepare a branch forge/<id> e worktree local antes de claim; use terminal/agente na pasta existente (ou operação equivalente documentada na versão instalada). Se não for possível, use sessões manuais. Não crie um DAG concorrente como fonte de verdade: mapeie tarefas Forge para IDs do host, acompanhe status, mensagens e gates Forge no checkout central. Não use modo de permissões irrestritas. Nenhuma instalação de skills ou configuração do Orca é automática.
+Fontes: https://orca.dev/docs/cli/overview e https://orca.dev/docs/cli/orchestration e https://orca.dev/docs/cli/skills
