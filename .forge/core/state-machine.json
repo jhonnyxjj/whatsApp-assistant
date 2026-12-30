@@ -1,0 +1,1 @@
+{"pending":["running"],"running":["dev_ready","blocked"],"dev_ready":["rejected","approved","blocked"],"rejected":["pending"],"blocked":["pending"],"approved":["done"],"done":[]}

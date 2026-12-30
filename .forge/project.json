@@ -1,0 +1,16 @@
+{
+  "project":"devpilot",
+  "operator":"jonathan",
+  "coordinator":"coordinator",
+  "profile":"sprint",
+  "baseSha":"b243bb642c0fff8bfc2d3146a3f399875428a477",
+  "maxAttempts":3,
+  "maxElapsedMinutes":720,
+  "ownership":{
+    "W1":{"allow":["Dockerfile","compose.yaml","compose.whatsapp.yaml","compose.override.yaml",".dockerignore",".gitignore",".env.example","package.json","package-lock.json","tsconfig.json","src/db.ts","src/config.ts","db/**","scripts/infra/**","tests/infra/**"],"deny":[]},
+    "W2":{"allow":["src/api.ts","src/core/**","src/routes/local.ts","src/skills/**","skills/**","tests/core/**"],"deny":[]},
+    "W3":{"allow":["src/integrations/**","src/routes/whatsapp.ts","tests/integrations/**","docs/PROVIDER-NOTES.md"],"deny":[]},
+    "W4":{"allow":["src/worker.ts","src/execution/**","tests/execution/**"],"deny":[]},
+    "S":{"allow":["AGENTS.md","docs/**","contracts/**","prompts/**",".agents/**","scripts/validate-plan.mjs","scripts/smoke.mjs","scripts/smoke/**","tests/e2e/**","README.md","tasks.json"],"deny":["docs/PROVIDER-NOTES.md"]}
+  }
+}

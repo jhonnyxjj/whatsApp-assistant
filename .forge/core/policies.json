@@ -1,0 +1,1 @@
+{"version":1,"profiles":{"fast":{"maxInFlight":1,"maxAgents":3},"feature":{"maxInFlight":2,"maxAgents":5},"sprint":{"maxInFlight":4,"maxAgents":8}},"maxAttempts":3,"maxElapsedMinutes":720,"production":false,"autoMerge":false}
