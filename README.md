@@ -22,5 +22,5 @@ Rotas: /health, /chat com {session,message}, /tasks com {prompt}, /tasks/:id/app
 ## Validação
 Leia docs/REVIEW.md para mudanças e limites efetivamente verificadas. Docker não foi executado no ambiente de preparação. O ZIP não inclui .env, node_modules, tokens nem código do Barber Manager.
 
-## ForgeSquad v0.2
-O kit já está instalado. Consulte docs/FORGESQUAD.md; use `node .forge/launch.mjs codex` ou `node .forge/launch.mjs octo` (também orca/generic) para a mensagem inicial. Não instale novamente nem execute agentes antes da aprovação do operador.
+## Forge Squad 0.3 — piloto Session First
+O kit de projeto está em .forge/; runtime separado fixado por commit em .forge/toolchain.json. Consulte [docs/FORGESQUAD.md](docs/FORGESQUAD.md), instale Node/Git no host e valide antes de autorizar. A integração não habilita o worker Codex do aplicativo, não usa credenciais e não inicia Docker. O W3 existente foi preservado; o MVP e live ainda não foram aprovados.

@@ -1,6 +1,6 @@
 # Seleção de skills — não instalar em massa
 ## Disponíveis imediatamente
-Quatro skills autorais em .agents/skills (sem scripts/deps): scope-first, diagnose-first, verify-evidence, context-budget. Codex lê descrição e ativa seletivamente. Runtime do starter ainda usa skills/planning.md; W2 converte para seleção por intenção, sem carregar todo catálogo. Não executar scripts externos.
+Skills autorais em .forge/skills (sem scripts/deps), incluindo regras de domínio consolidadas das antigas .agents/skills: scope-first, diagnose-first, verify-evidence, context-budget. Carregar seletivamente uma skill relevante. Runtime do starter ainda usa skills/planning.md; W2 converte para seleção por intenção, sem carregar todo catálogo. Não executar scripts externos.
 ## Externas candidatas
 | Fonte | Seleção | Uso | Fase |
 |---|---|---|---|

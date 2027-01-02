@@ -17,11 +17,11 @@ Meta 8h, janela até 12h. W1 libera DB primeiro; W3 e W4 implementam ports mock 
 ## Ownership único
 | Dono | Paths de escrita |
 |---|---|
-| W1 | Dockerfile, compose*.yaml, .dockerignore, .gitignore, .env.example, package.json, package-lock.json, tsconfig.json, src/db.ts, src/config.ts, db/**, scripts/infra/**, tests/infra/** |
+| W1 | Dockerfile, compose*.yaml, .dockerignore, .gitignore, .env.example, package.json, package-lock.json, tsconfig.json, src/db.ts, src/config.ts, db/**, scripts/infra/**, scripts/test.mjs, tests/infra/** |
 | W2 | src/api.ts, src/core/**, src/routes/local.ts, src/skills/**, skills/**, tests/core/** |
 | W3 | src/integrations/**, src/routes/whatsapp.ts, tests/integrations/**, docs/PROVIDER-NOTES.md |
 | W4 | src/worker.ts, src/execution/**, tests/execution/** |
-| S | AGENTS.md, docs/** exceto PROVIDER-NOTES, contracts/**, prompts/**, .agents/**, scripts/validate-plan.mjs, scripts/smoke*, tests/e2e/**, README.md, tasks.json |
+| S | AGENTS.md, docs/** exceto PROVIDER-NOTES, contracts/**, prompts/**, scripts/validate-plan.mjs, scripts/smoke*, tests/e2e/**, README.md, scripts/forge.mjs, scripts/forge-pilot.mjs, .forge/toolchain.json, .github/workflows/forge-pilot.yml |
 
 W3 solicita overlay Compose a W1, W2 solicita deps a W1. W2 registra rotas W3 em api.ts. Contratos congelados pelo supervisor; pedidos explicitam motivo e impacto. 
 ## DAG
@@ -46,11 +46,4 @@ flowchart TD
  T50 --> T60
 ~~~
 ## Worktrees
-Inicialize Git se necessário, commit baseline; abra 4 sessões Codex, cada uma em worktree. No terminal do repo:
-~~~sh
-git worktree add -b sprint/w1-infra ../devpilot-w1 HEAD
-git worktree add -b sprint/w2-core ../devpilot-w2 HEAD
-git worktree add -b sprint/w3-integrations ../devpilot-w3 HEAD
-git worktree add -b sprint/w4-execution ../devpilot-w4 HEAD
-~~~
-Compose por worktree com -p devpilot-wN e DEV_PORT distinto; preferir integração real central. Não copiar .env a todos. Integre W1→W2→W4→W3 em sprint/integration, não main. Supervisor resolve wiring e revisão. Cada checkpoint 60–90min: SHA, arquivos, testes, blockers e Axx. Após duas tentativas sem progresso, escalar. 
+Os IDs acima são referência de produto; .forge/plan.json é a única fonte executável. O runtime gerenciado cria branches forge/<run>/task-<índice>, worktrees exclusivos DEV/QA/REVIEW e branch de integração local. Não crie as antigas branches sprint/wN para novas tarefas. Preserve a branch W3 existente e reconcilie commits e evidências antes de agendar T31/T32. Compose por worktree com nome de projeto e DEV_PORT distintos, sem copiar .env e sem iniciar Docker automaticamente. Nunca integre na main sem revisão humana.
