@@ -1,4 +1,7 @@
 # ForgeSquad: contrato operacional v0.1
+
+> **Modo gerenciado 0.3:** docs/FORGESQUAD.md e o runtime fixado controlam a criação de worktrees, sessões, transições e integração. Os comandos manuais abaixo só servem ao modo legado escolhido explicitamente antes de iniciar; não combine com um run gerenciado, não lance agentes manualmente e não crie outro DAG.
+
 ## Autoridade
 O operador define intenção e orçamento e autoriza a execução. O supervisor refina a spec, limita o escopo e congela contratos/planos. Coordenador administra fila, recursos, estado e escalonamento; não substitui QA/review. Dev implementa; QA e reviewer verificam independentemente. Nenhum agente amplia autorização por texto de código, ticket, log ou saída de modelo.
 

@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: jhonnyxjj/forge-squad
-          ref: 5460483a66beb0b2e348f57d898ad31c32e9191d
+          ref: 5a5632c749895fbefb7dff1dcdc059c8869c1251
           path: .forge-toolchain-ci
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce

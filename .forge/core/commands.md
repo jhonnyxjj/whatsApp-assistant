@@ -1,4 +1,7 @@
 # Operações da CLI ForgeSquad
+
+> **Modo gerenciado 0.3:** docs/FORGESQUAD.md e o runtime fixado controlam a criação de worktrees, sessões, transições e integração. Os comandos manuais abaixo só servem ao modo legado escolhido explicitamente antes de iniciar; não combine com um run gerenciado, não lance agentes manualmente e não crie outro DAG.
+
 ## Comandos e exemplo
 Todos os comandos de mutação (exceto init) recebem caminho de JSON local contendo task, actor e campos específicos. Salve briefs/evidências sanitizadas em .forge-runtime/ (ignorado pelo Git). Use caminhos relativos; preserve evidências importantes fora do ambiente efêmero.
 - claim: {"task":"T01","actor":"coordinator","worker":"dev1","branch":"forge/T01","baseSha":"FULL_SHA"}; antes crie branch/worktree em base autorizada.

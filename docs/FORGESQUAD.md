@@ -5,7 +5,7 @@ A branch sprint/w3-integrations continha o trabalho W3 e já incluía a migraç�
 O toolkit não precisa de banco ou Docker; o aplicativo DevPilot continua usando sua infraestrutura existente. Node 22/24, Git e, apenas para live, Codex CLI instalado/autenticado. Use o commit fixado em .forge/toolchain.json e não a ponta de main.
 ```sh
 git clone https://github.com/jhonnyxjj/forge-squad.git ../forge-squad
-git -C ../forge-squad checkout --detach 5460483a66beb0b2e348f57d898ad31c32e9191d
+git -C ../forge-squad checkout --detach 5a5632c749895fbefb7dff1dcdc059c8869c1251
 cd ../forge-squad
 npm ci --ignore-scripts
 cd -
@@ -29,7 +29,7 @@ npm run forge -- run-status
 npm run forge -- run-resume --authorized /absolute/manifest.json
 ```
 
-O runner cria worktree por tarefa/papel, sessão própria por DEV/QA/REVIEW, branch de integração local e checkpoints, sem alterar main. Não execute claim/gate/launch manual junto ao run gerenciado. Uma sessão interrompida sem prova de conclusão bloqueia; não remova lock, runtime ou history sem reconciliação. Octo/Claude live ainda não têm driver comprovado. MCP é somente leitura; configure conforme documentação Forge no host, não com secrets em repositório.
+O runner cria worktree por tarefa/papel, sessão própria por DEV/QA/REVIEW, branch de integração local e checkpoints, sem alterar main. Não execute claim/gate/launch manual junto ao run gerenciado. Para instalar deps nas worktrees DEV/QA/QA final, autorize prepare no manifesto (argv de npm ci --offline --ignore-scripts, usando o npm-cli.js via Node se necessário no Windows). O cache deve ser pré-carregado no host; sem acesso automático a rede. Preparação não pode alterar arquivos rastreados/não ignorados. T00/T50 somente de evidência podem ser autorizadas em allowNoChange, sem dispensar testes/gates. Uma sessão interrompida sem prova de conclusão bloqueia; não remova lock, runtime ou history sem reconciliação. Octo/Claude live ainda não têm driver comprovado. MCP é somente leitura; configure conforme documentação Forge no host, não com secrets em repositório.
 
 ## Segurança do app
 CODEX_ENABLED=false. Nenhuma credencial, deploy, acesso WhatsApp real, Docker socket, container privilegiado ou merge main. O worker do app permanece separado da orquestração de desenvolvimento. G0–G4 e A01–A16 continuam em docs/ACCEPTANCE.md. Teste real exige ambiente local autorizado; não confunda mocks/W3/CI com aceite de produção. T60 permanece separado. Compose quando autorizado: projeto/porta próprios por worktree; não copie .env. Não faça docker compose down -v sem consentimento.

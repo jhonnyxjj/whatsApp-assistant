@@ -18,7 +18,7 @@ export async function pilot(source,{run}){
   const tasks=['A','B'].map(id=>({id,owner:id,title:'Synthetic '+id,dependsOn:[],minutes:1,acceptance:['fixture '+id]}));
   fs.writeFileSync(path.join(clone,'.forge/project.json'),JSON.stringify(config));fs.writeFileSync(path.join(clone,'.forge/plan.json'),JSON.stringify({version:1,id:'pilot-fixture',tasks}));
   git(clone,'add','.forge/project.json','.forge/plan.json');git(clone,'commit','-m','Synthetic pilot scope');
-  const manifest={version:1,driver:'fixture',baseSha:git(clone,'rev-parse','HEAD'),taskIds:['A','B'],maxWorkers:2,maxCalls:6,maxTokens:100,maxMinutes:5,checks:Object.fromEntries(tasks.map(t=>[t.id,[{criterion:t.acceptance[0],argv:[process.execPath,'-e',"const fs=require('node:fs');if(fs.readFileSync(process.argv[1],'utf8')!==process.argv[2])process.exit(1)",'docs/forge-pilot-'+t.id.toLowerCase()+'.txt',t.id]}]]))};
+  const manifest={version:1,driver:'fixture',baseSha:git(clone,'rev-parse','HEAD'),taskIds:['A','B'],maxWorkers:2,maxCalls:6,maxTokens:100,maxMinutes:5,prepare:[[process.execPath,'-e',"const fs=require('node:fs');fs.mkdirSync('node_modules',{recursive:true});fs.writeFileSync('node_modules/.forge-pilot-prepared','ok')"]],checks:Object.fromEntries(tasks.map(t=>[t.id,[{criterion:t.acceptance[0],argv:[process.execPath,'-e',"const fs=require('node:fs');if(fs.readFileSync(process.argv[1],'utf8')!==process.argv[2]||fs.readFileSync('node_modules/.forge-pilot-prepared','utf8')!=='ok')process.exit(1)",'docs/forge-pilot-'+t.id.toLowerCase()+'.txt',t.id]}]]))};
   const ids=new Set();
   const driver={id:'fixture',async execute(r){
    assert(!ids.has(r.dispatchId));ids.add(r.dispatchId);
