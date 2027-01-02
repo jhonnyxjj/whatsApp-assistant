@@ -1,8 +1,6 @@
 name: DevPilot Forge pilot
 on:
   pull_request:
-  push:
-    branches: [chore/forge-session-runtime-pilot]
 permissions:
   contents: read
 jobs:
