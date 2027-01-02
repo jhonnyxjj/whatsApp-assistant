@@ -6,9 +6,11 @@
   "scripts": {
     "start": "tsx src/api.ts",
     "worker": "tsx src/worker.ts",
-    "test": "tsx --test src/*.test.ts",
+    "test": "node scripts/test.mjs",
     "typecheck": "tsc --noEmit",
-    "validate:plan": "node scripts/validate-plan.mjs"
+    "validate:plan": "node scripts/validate-plan.mjs",
+    "forge": "node scripts/forge.mjs",
+    "forge:pilot": "node scripts/forge-pilot.mjs"
   },
   "dependencies": {
     "fastify": "^5.0.0",

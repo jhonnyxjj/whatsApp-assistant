@@ -1,6 +1,12 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const tasks = JSON.parse(fs.readFileSync(new URL('../tasks.json', import.meta.url))).tasks;
+import {validate} from '../.forge/forge.mjs';
+const plan=JSON.parse(fs.readFileSync(new URL('../.forge/plan.json',import.meta.url)));
+const config=JSON.parse(fs.readFileSync(new URL('../.forge/project.json',import.meta.url)));
+const policies=JSON.parse(fs.readFileSync(new URL('../.forge/core/policies.json',import.meta.url)));
+validate(plan,config,policies);
+const tasks=plan.tasks;
+assert(!fs.existsSync(new URL('../tasks.json',import.meta.url)), 'duplicated DAG');
 const byId = new Map(tasks.map(t => [t.id,t]));
 assert.equal(byId.size,tasks.length);
 const seen=new Set(), active=new Set();
